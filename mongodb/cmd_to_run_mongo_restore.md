@@ -35,3 +35,27 @@ chmod +x mongo_restore.sh
 ```
 ./mongo_restore.sh -c mongodb -d pmt_db -f ~/Downloads/mongodb_backup_2026-12-18_11-29-16.archive.gz
 ```
+
+## To Restore into localhost instead of Docker Container.
+If your MongoDB connection in Compass is localhost:27017.
+```
+mongorestore \
+  --uri="mongodb://localhost:27017" \
+  --gzip \
+  --archive="/path/to/mongo__pmt_db__pmt_db__20261230_101343.archive.gz"
+```
+Replace /path/to/ with the actual location of your backup file.
+
+## If you want to restore into a specific database.
+
+For example, if you want to restore everything from the backup into pmt_db, namespace mapping may be needed:
+```
+mongorestore \
+  --uri="mongodb://localhost:27017" \
+  --gzip \
+  --archive="/path/to/backup.archive.gz" \
+  --nsFrom="source_db.*" \
+  --nsTo="pmt_db.*"
+```
+
+Replace source_db with the original database name stored in the archive.
